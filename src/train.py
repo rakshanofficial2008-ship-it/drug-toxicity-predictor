@@ -15,7 +15,7 @@ def compute_descriptors(smiles):
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         return None
-    return {
+    return {    
         "MW":           Descriptors.MolWt(mol),
         "logP":         Descriptors.MolLogP(mol),
         "TPSA":         Descriptors.TPSA(mol),
@@ -68,5 +68,4 @@ os.makedirs("models", exist_ok=True)
 joblib.dump(model,  "models/model.pkl")
 joblib.dump(X_test, "models/X_test.pkl")
 joblib.dump(y_test, "models/y_test.pkl")
-print("\n✅ Saved: models/model.pkl, X_test.pkl, y_test.pkl")
-print("\n✅ Your part is DONE. Push to GitHub Desktop now.")
+print("\n✅ Model and test files saved to models/")
